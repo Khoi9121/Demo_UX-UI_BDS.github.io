@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Luxury Real Estate - Grand Prototype</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "accent": "#D4AF37", // Gold
+                        "accent-gold": "#D4AF37",
+                        "gold": "#D4AF37",
+                        "gold-hover": "#b5952f",
+                        "luxury-gold": "#C5A059",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "card-dark": "#192233",
+                        "border-dark": "#232f48",
+                        "surface-dark": "#1c2536",
+                        "surface-darker": "#0b0f17",
+                        "text-secondary": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'kenburns': 'kenburns 20s infinite alternate',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        kenburns: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #D4AF37, #F2D06B, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232f48;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1152d4;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased">
+    <div id="root"></div>
+
+    <!-- React & Router Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        // Destructure necessary components
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Common Components ---
+
+        const NavigationMenu = () => {
+             // This is a helper component to demonstrate the "Prototype" nature
+             // It hovers at the bottom left to easily switch screens in the demo
+            return (
+                <div className="fixed bottom-6 left-6 z-[100] group">
+                    <button className="bg-primary text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-colors flex items-center justify-center">
+                        <span className="material-symbols-outlined">apps</span>
+                    </button>
+                    <div className="absolute bottom-full left-0 mb-2 w-48 bg-card-dark border border-border-dark rounded-lg shadow-xl overflow-hidden hidden group-hover:block">
+                        <div className="flex flex-col p-1 text-xs">
+                            <Link to="/" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Home (The Origami)</Link>
+                            <Link to="/diamond" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Diamond Riverside</Link>
+                            <Link to="/location" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Vị trí (Luxury)</Link>
+                            <Link to="/floorplans" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Mặt bằng & Thiết kế</Link>
+                            <Link to="/gallery" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Thư viện (Zenity)</Link>
+                            <Link to="/news" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Tin tức</Link>
+                            <Link to="/contact" className="px-3 py-2 text-gray-300 hover:bg-white/10 hover:text-white rounded">Liên hệ</Link>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const FloatingCTA = () => (
+            <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+                <button className="size-14 rounded-full bg-[#0068FF] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform border-2 border-white/20" title="Chat Zalo">
+                    <span className="font-bold text-xs">Zalo</span>
+                </button>
+                <button className="size-14 rounded-full bg-red-600 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform animate-bounce border-2 border-white/20" title="Hotline">
+                    <span className="material-symbols-outlined">phone_in_talk</span>
+                </button>
+            </div>
+        );
+
+        // --- Screen Components ---
+
+        // Screen 1: The Origami (Home)
+        const HomePage = () => {
+            return (
+                <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
+                    {/* Header */}
+                    <header className="sticky top-0 z-50 w-full border-b border-accent/30 bg-[#111722]/95 backdrop-blur-md">
+                        <div className="layout-container flex justify-center">
+                            <div className="px-4 lg:px-40 flex flex-1 justify-center">
+                                <div className="flex w-full max-w-[1280px] items-center justify-between py-4">
+                                    <div className="flex items-center gap-3">
+                                        <div className="flex items-center justify-center size-10 rounded-full bg-accent/10 border border-accent/40 text-accent">
+                                            <span className="material-symbols-outlined text-2xl">apartment</span>
+                                        </div>
+                                        <div>
+                                            <h2 className="text-white text-xl font-bold leading-tight tracking-tight uppercase">The Origami</h2>
+                                            <p className="text-xs text-accent uppercase tracking-widest">Luxury Residence</p>
+                                        </div>
+                                    </div>
+                                    <nav className="hidden lg:flex items-center gap-8">
+                                        <Link to="/" className="text-white/80 hover:text-accent text-sm font-medium transition-colors">Tổng quan</Link>
+                                        <Link to="/location" className="text-white/80 hover:text-accent text-sm font-medium transition-colors">Vị trí</Link>
+                                        <Link to="/diamond" className="text-white/80 hover:text-accent text-sm font-medium transition-colors">Dự án Diamond</Link>
+                                        <Link to="/floorplans" className="text-white/80 hover:text-accent text-sm font-medium transition-colors">Mặt bằng</Link>
+                                        <Link to="/gallery" className="text-white/80 hover:text-accent text-sm font-medium transition-colors">Thư viện</Link>
+                                        <Link to="/contact" className="text-white/80 hover:text-accent text-sm font-medium transition-colors">Liên hệ</Link>
+                                    </nav>
+                                    <button className="hidden lg:flex items-center gap-2 rounded-full bg-primary hover:bg-primary/90 transition-colors h-10 px-5 text-white text-sm font-bold shadow-[0_0_15px_rgba(17,82,212,0.5)]">
+                                        <span className="material-symbols-outlined text-[20px]">call</span>
+                                        <span>0909 999 888</span>
+                                    </button>
+                                    <button className="lg:hidden text-white">
+                                        <span className="material-symbols-outlined">menu</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Hero Section */}
+                    <section className="relative flex min-h-[85vh] w-full flex-col justify-end overflow-hidden">
+                        <div className="absolute inset-0 z-0">
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#101622] via-[#101622]/40 to-transparent z-10"></div>
+                            <div className="absolute inset-0 bg-black/30 z-0"></div>
+                            <div className="w-full h-full bg-cover bg-center animate-[kenburns_20s_infinite_alternate]" data-alt="Luxury high-rise apartment building at twilight with golden lights" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtc2K7PW3VuCgUGcIJpoFfFClmlWd8nc1R3r9zLP3x1X58IbNkqQ1D4J3V0xf06Whm-Wte20UfjLzFAnMIqFZNjsXZa5f5TqVV7psqRdHOS4EszbK6LDB-g0-5Aj1U48EF7SVHWUNHwRDw0HdTQGxWEiNsPZSHFEX7zlAPJlRC3bknJKhRxhdr19P0bgQ0_wf29c96-PqFj_zFBerwvdb-0rFc9b50k3YItaG9vZ__Ppc0gJWWlU1YyIc4E3E1KyXKQ3sKK3oa6bo')"}}>
+                            </div>
+                        </div>
+                        <div className="relative z-20 layout-container flex flex-col justify-end pb-20 pt-40 px-4 lg:px-40">
+                            <div className="flex flex-col max-w-[1280px] w-full mx-auto">
+                                <div className="max-w-[800px] animate-fade-in-up">
+                                    <span className="inline-block px-3 py-1 mb-4 rounded border border-accent/50 bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
+                                        Chính thức mở bán
+                                    </span>
+                                    <h1 className="text-white text-5xl lg:text-7xl font-black leading-tight tracking-tight mb-6">
+                                        TINH HOA <br/>
+                                        <span className="text-gold-gradient">CHUẨN SỐNG NHẬT</span>
+                                    </h1>
+                                    <p className="text-white/90 text-lg lg:text-xl font-light mb-10 max-w-[600px] leading-relaxed">
+                                        Trải nghiệm không gian sống an yên, đẳng cấp giữa lòng thành phố sôi động. Nơi hội tụ những giá trị văn hóa và kiến trúc độc đáo.
+                                    </p>
+                                    <div className="flex flex-wrap gap-4">
+                                        <Link to="/contact" className="flex items-center justify-center rounded-lg h-14 px-8 bg-primary hover:bg-primary/90 text-white text-base font-bold shadow-lg shadow-primary/30 transition-all hover:scale-105">
+                                            Đăng ký nhận bảng giá
+                                        </Link>
+                                        <Link to="/gallery" className="flex items-center justify-center rounded-lg h-14 px-8 bg-white/10 hover:bg-white/20 border border-white/30 text-white text-base font-bold backdrop-blur-md transition-all">
+                                            Xem thư viện ảnh
+                                            <span className="material-symbols-outlined ml-2">arrow_forward</span>
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Overview Stats */}
+                    <section className="py-20 bg-background-dark border-b border-border-dark" id="tong-quan">
+                        <div className="layout-container px-4 lg:px-40">
+                            <div className="max-w-[1280px] mx-auto">
+                                <div className="flex flex-col lg:flex-row gap-16 items-center">
+                                    <div className="flex-1 flex flex-col gap-8">
+                                        <div>
+                                            <h2 className="text-accent text-sm font-bold uppercase tracking-widest mb-2">Tổng quan dự án</h2>
+                                            <h3 className="text-white text-3xl lg:text-4xl font-bold leading-tight">Biểu tượng sống mới tại khu Đông Sài Gòn</h3>
+                                        </div>
+                                        <p className="text-slate-400 text-base leading-relaxed">
+                                            Lấy cảm hứng từ nghệ thuật gấp giấy Origami truyền thống của Nhật Bản, dự án mang đến một không gian sống đa sắc màu.
+                                        </p>
+                                        <div className="grid grid-cols-2 gap-4 pt-4">
+                                            <div className="flex flex-col p-5 rounded-xl bg-card-dark border border-border-dark hover:border-accent/50 transition-colors group">
+                                                <span className="material-symbols-outlined text-accent mb-3 group-hover:scale-110 transition-transform origin-left">crop_free</span>
+                                                <p className="text-slate-400 text-sm">Tổng diện tích</p>
+                                                <p className="text-white text-2xl font-bold">271 ha</p>
+                                            </div>
+                                            <div className="flex flex-col p-5 rounded-xl bg-card-dark border border-border-dark hover:border-accent/50 transition-colors group">
+                                                <span className="material-symbols-outlined text-accent mb-3 group-hover:scale-110 transition-transform origin-left">architecture</span>
+                                                <p className="text-slate-400 text-sm">Mật độ xây dựng</p>
+                                                <p className="text-white text-2xl font-bold">22.5%</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex-1 w-full">
+                                        <div className="relative rounded-2xl overflow-hidden border border-border-dark shadow-2xl">
+                                            <div className="aspect-[4/3] bg-cover bg-center transform transition-transform duration-700 hover:scale-105" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4HiozsaopJ0vMwmwqfjkXhy1WL4QRIGJp3wWJiUqQm92adTDfSETezo_t2KkSYnlaT1p6RDfWDMGtlMCgq5EuG4DOHRLj1NdXEqHbcLtUkfkqBDRF3p8mkXY5e73cTe1Ll_IsYEYyMxpaReDyvYpRZSJDTYrcawnh3hPq5KvVVzoEm_VyrYsIVsxNNCqZfAtfyWG5aURtZdAkWo2iB_ZWWLXwZpP0H5K4B5NyRaQZ2VrrfPrX8uVqk5yx0vkacGBEP8zc1tU6F5g')"}}></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        // Screen 2: Diamond Riverside
+        const DiamondRiversidePage = () => {
+            return (
+                <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased">
+                    <header className="fixed top-0 left-0 right-0 z-50 bg-[#111722]/90 backdrop-blur-md border-b border-[#232f48]">
+                        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex items-center justify-between h-16 sm:h-20">
+                                <div className="flex items-center gap-3">
+                                    <div className="size-8 sm:size-10 text-primary bg-white/5 rounded-lg flex items-center justify-center">
+                                        <span className="material-symbols-outlined text-gold !text-2xl sm:!text-3xl">diamond</span>
+                                    </div>
+                                    <div>
+                                        <h1 className="text-white text-lg sm:text-xl font-bold leading-tight tracking-tight">DIAMOND <span className="text-gold font-light">RIVERSIDE</span></h1>
+                                    </div>
+                                </div>
+                                <nav className="hidden lg:flex items-center gap-8">
+                                    <Link to="/" className="text-white/80 hover:text-gold transition-colors text-sm font-medium">Home</Link>
+                                    <Link to="/location" className="text-white/80 hover:text-gold transition-colors text-sm font-medium">Vị trí</Link>
+                                    <Link to="/floorplans" className="text-white/80 hover:text-gold transition-colors text-sm font-medium">Mặt bằng</Link>
+                                    <Link to="/contact" className="text-white/80 hover:text-gold transition-colors text-sm font-medium">Liên hệ</Link>
+                                </nav>
+                                <div className="flex items-center gap-4">
+                                    <Link to="/contact" className="hidden sm:flex h-10 px-5 items-center justify-center rounded-lg bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold shadow-lg shadow-blue-900/20">
+                                        <span>Liên hệ ngay</span>
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+                    <main className="flex flex-col w-full pt-16 sm:pt-20">
+                         <section className="relative w-full h-[600px] lg:h-[800px] flex items-center justify-center overflow-hidden">
+                            <div className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 hover:scale-105" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIaonqJekyGRFvNj_QaUs1I6vEkpffDUOO1am8e6-QsSgNENMd3yfEbUgGGCc6OGXHeixQpGTWXxdYLw87U9TBvP5xTBZbWGAelgWTXkKcbVBiLl1d0eDObyPCszHNRnc2y5D-LJqBJinjUZlfF2_yRAKQjWH0sfsoJHuieHF--VLQmvrHm_Zw-YPJZXqVcntJp_fHVKrwQPP9haqJnyjZtv1AUTs4j3dCfaUa5QkYMeqXdABa4qoMBlakL7ETBeCU2Wx0Mq6xPBY")'}}></div>
+                            <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#111722] via-[#111722]/60 to-[#111722]/30"></div>
+                            <div className="relative z-20 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto gap-6 animate-fade-in-up">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/30 bg-black/40 backdrop-blur-sm">
+                                    <span className="material-symbols-outlined text-gold !text-sm">star</span>
+                                    <span className="text-gold text-xs font-bold uppercase tracking-wider">Dự án căn hộ hạng sang</span>
+                                </div>
+                                <h1 className="text-white text-4xl sm:text-5xl lg:text-7xl font-black leading-tight tracking-tight">
+                                    Tinh Hoa Cuộc Sống <br/>
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-gray-400">Thượng Lưu</span>
+                                </h1>
+                                <p className="text-white/90 text-base sm:text-lg lg:text-xl font-light max-w-2xl leading-relaxed">
+                                    Biểu tượng thịnh vượng mới tại cửa ngõ phía Đông Sài Gòn. Nơi đẳng cấp hội tụ cùng thiên nhiên xanh mát bên dòng sông thơ mộng.
+                                </p>
+                                <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
+                                    <Link to="/contact" className="flex h-12 px-8 items-center justify-center rounded-lg bg-primary hover:bg-blue-600 transition-colors text-white font-bold tracking-wide shadow-lg shadow-blue-900/50 w-full sm:w-auto">
+                                        Đăng ký tư vấn
+                                    </Link>
+                                    <Link to="/gallery" className="flex h-12 px-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 transition-colors text-white font-medium w-full sm:w-auto gap-2">
+                                        <span className="material-symbols-outlined">collections</span>
+                                        Thư viện ảnh
+                                    </Link>
+                                </div>
+                            </div>
+                        </section>
+                         {/* Stats Bar */}
+                        <div className="relative z-30 -mt-10 px-4 sm:px-8 max-w-[1280px] mx-auto w-full">
+                            <div className="bg-surface-dark border border-[#232f48] shadow-2xl rounded-xl p-6 lg:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-x-0 lg:divide-x divide-white/5">
+                                <div className="flex flex-col items-center lg:items-start gap-1">
+                                    <p className="text-gray-400 text-sm font-medium uppercase tracking-wide">Quy mô dự án</p>
+                                    <p className="text-white text-3xl font-bold tracking-tight">5.2 <span className="text-gold text-lg">ha</span></p>
+                                </div>
+                                <div className="flex flex-col items-center lg:items-start gap-1 lg:pl-8">
+                                    <p className="text-gray-400 text-sm font-medium uppercase tracking-wide">Mật độ xây dựng</p>
+                                    <p className="text-white text-3xl font-bold tracking-tight">30<span className="text-gold text-lg">%</span></p>
+                                </div>
+                                <div className="flex flex-col items-center lg:items-start gap-1 lg:pl-8">
+                                    <p className="text-gray-400 text-sm font-medium uppercase tracking-wide">Tổng số căn hộ</p>
+                                    <p className="text-white text-3xl font-bold tracking-tight">1200<span className="text-gold text-lg">+</span></p>
+                                </div>
+                                <div className="flex flex-col items-center lg:items-start gap-1 lg:pl-8">
+                                    <p className="text-gray-400 text-sm font-medium uppercase tracking-wide">Pháp lý</p>
+                                    <p className="text-white text-3xl font-bold tracking-tight">Lâu dài</p>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        };
+
+        // Screen 3: Location
+        const LocationPage = () => {
+            return (
+                <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
+                    <header className="sticky top-0 z-50 w-full border-b border-[#232f48] bg-[#111722]/90 backdrop-blur-md px-4 lg:px-10 py-3">
+                        <div className="layout-container mx-auto max-w-[1280px] flex items-center justify-between whitespace-nowrap">
+                            <div className="flex items-center gap-4 text-white">
+                                <div className="size-6 text-luxury-gold">
+                                    <span className="material-symbols-outlined">location_on</span>
+                                </div>
+                                <h2 className="text-white text-lg font-bold leading-tight tracking-wider">LUXURY RESIDENCE</h2>
+                            </div>
+                            <div className="hidden lg:flex flex-1 justify-end gap-8 items-center">
+                                <nav className="flex items-center gap-8">
+                                    <Link to="/" className="text-gray-300 hover:text-luxury-gold transition-colors text-sm font-medium">Tổng quan</Link>
+                                    <Link to="/location" className="text-white hover:text-luxury-gold transition-colors text-sm font-bold border-b-2 border-luxury-gold pb-1">Vị trí</Link>
+                                    <Link to="/floorplans" className="text-gray-300 hover:text-luxury-gold transition-colors text-sm font-medium">Mặt bằng</Link>
+                                    <Link to="/contact" className="text-gray-300 hover:text-luxury-gold transition-colors text-sm font-medium">Liên hệ</Link>
+                                </nav>
+                            </div>
+                            <div className="lg:hidden text-white cursor-pointer"><span className="material-symbols-outlined">menu</span></div>
+                        </div>
+                    </header>
+                    <section className="relative flex min-h-[600px] flex-col justify-center items-center overflow-hidden">
+                        <div className="absolute inset-0 z-0">
+                            <div className="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-background-dark/50 to-background-dark z-10"></div>
+                            <img alt="City Skyline" className="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFMUyVDjKUnohHCiZqQESvbS8JGjdOexXduoL-FvxzV697rC1PrZFeBplRswGlhjLLBsANNmd5SOeeLoZo65nNwPvnscgQU93dvlgszVTlOJ_TTbXwPyAOfWFSvKbdn1HxPiDtej3phe0UidyQ4lZlPji-fUV0c9lnPERwZTPvzScfA4aJ_QbxK8q-3Y9G8pv7gZkMzAI6ZpL7vlGoYArmhMm82nsutO34oJg5GYytBVQ0mCbTCfjjscKIGFG6T0c1VzvVh9SHsvg"/>
+                        </div>
+                        <div className="relative z-20 layout-container max-w-[960px] px-6 text-center flex flex-col items-center gap-6 animate-fade-in-up">
+                            <span className="text-luxury-gold text-sm md:text-base font-bold uppercase tracking-[0.2em] border border-luxury-gold/50 px-4 py-1 rounded-full bg-black/30 backdrop-blur-sm">Vị trí chiến lược</span>
+                            <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                                TÂM ĐIỂM KẾT NỐI <br/>
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">VỊ THẾ ĐỘC TÔN</span>
+                            </h1>
+                             <div className="flex flex-col sm:flex-row gap-4 mt-4">
+                                <Link to="/contact" className="flex items-center justify-center h-12 px-8 bg-luxury-gold hover:bg-[#b08d4b] text-white rounded-lg font-bold text-sm tracking-wide transition-all shadow-[0_0_20px_rgba(197,160,89,0.3)]">
+                                    NHẬN BÁO GIÁ
+                                </Link>
+                            </div>
+                        </div>
+                    </section>
+                    <section className="py-16 bg-surface-dark relative">
+                        <div className="layout-container max-w-[1280px] mx-auto px-6">
+                            <div className="text-center mb-12">
+                                <h2 className="text-white text-3xl font-bold mb-4">Bản đồ vị trí</h2>
+                                <p className="text-gray-400">Tâm điểm kết nối đa chiều</p>
+                            </div>
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[600px] lg:h-[500px]">
+                                <div className="lg:col-span-2 relative h-full w-full rounded-xl overflow-hidden border border-[#232f48] shadow-2xl">
+                                    <div className="absolute inset-0 bg-[#242f3e] bg-[url('https://maps.googleapis.com/maps/api/staticmap?center=10.762622,106.660172&zoom=13&size=800x600&maptype=roadmap&style=element:geometry%7Ccolor:0x242f3e&style=element:labels.text.stroke%7Ccolor:0x242f3e&style=element:labels.text.fill%7Ccolor:0x746855&style=feature:administrative.locality%7Celement:labels.text.fill%7Ccolor:0xd59563&style=feature:poi%7Celement:labels.text.fill%7Ccolor:0xd59563&style=feature:poi.park%7Celement:geometry%7Ccolor:0x263c3f&style=feature:poi.park%7Celement:labels.text.fill%7Ccolor:0x6b9a76&style=feature:road%7Celement:geometry%7Ccolor:0x38414e&style=feature:road%7Celement:geometry.stroke%7Ccolor:0x212a37&style=feature:road.highway%7Celement:geometry%7Ccolor:0x746855&style=feature:road.highway%7Celement:geometry.stroke%7Ccolor:0x1f2835&style=feature:road.highway%7Celement:labels.text.fill%7Ccolor:0xf3d19c&style=feature:transit%7Celement:geometry%7Ccolor:0x2f3948&style=feature:transit.station%7Celement:labels.text.fill%7Ccolor:0xd59563&style=feature:water%7Celement:geometry%7Ccolor:0x17263c&style=feature:water%7Celement:labels.text.fill%7Ccolor:0x515c6d&style=feature:water%7Celement:labels.text.stroke%7Ccolor:0x17263c&key=YOUR_API_KEY_HERE')] bg-cover bg-center grayscale-[20%] contrast-125"></div>
+                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                                        <div className="relative">
+                                            <div className="absolute -inset-4 bg-primary/30 rounded-full animate-ping"></div>
+                                            <span className="material-symbols-outlined text-primary text-5xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] z-10">location_on</span>
+                                        </div>
+                                        <div className="bg-white text-background-dark px-3 py-1 rounded shadow-lg font-bold text-xs mt-1 whitespace-nowrap">Luxury Residence</div>
+                                    </div>
+                                </div>
+                                <div className="lg:col-span-1 bg-[#151c2a] rounded-xl border border-[#232f48] p-6 flex flex-col h-full overflow-hidden">
+                                    <h3 class="text-luxury-gold font-bold uppercase text-sm tracking-wider mb-4 border-b border-[#232f48] pb-3">Tiện ích lân cận</h3>
+                                     <div className="flex-1 overflow-y-auto pr-2 space-y-4 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
+                                         {/* Mock items */}
+                                         {[
+                                            {icon: 'school', color: 'blue', name: 'Trường Quốc tế AIS', dist: '500m'},
+                                            {icon: 'local_hospital', color: 'green', name: 'Bệnh viện Quốc tế AIH', dist: '1.5km'},
+                                            {icon: 'shopping_bag', color: 'purple', name: 'TTTM Estella Place', dist: '2km'},
+                                            {icon: 'flight', color: 'orange', name: 'Sân bay Tân Sơn Nhất', dist: '12km'}
+                                         ].map((item, idx) => (
+                                             <div key={idx} className="flex gap-4 items-start group cursor-pointer hover:bg-white/5 p-2 rounded transition-colors">
+                                                <div className={`bg-${item.color}-900/30 text-${item.color}-400 p-2 rounded-lg`}>
+                                                    <span className="material-symbols-outlined text-xl">{item.icon}</span>
+                                                </div>
+                                                <div>
+                                                    <h4 className="text-white font-medium text-sm">{item.name}</h4>
+                                                    <p className="text-gray-500 text-xs mt-0.5">{item.dist}</p>
+                                                </div>
+                                            </div>
+                                         ))}
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            )
+        }
+
+        // Screen 4: Floor Plans
+        const FloorPlansPage = () => (
+            <div className="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-200">
+                <header className="sticky top-0 z-50 flex items-center justify-between border-b border-white/10 bg-[#111722]/90 backdrop-blur-md px-4 py-3 lg:px-10">
+                    <div className="flex items-center gap-4 text-white">
+                        <div className="size-8 flex items-center justify-center rounded-full bg-primary/20 text-primary">
+                            <span className="material-symbols-outlined text-2xl">apartment</span>
+                        </div>
+                        <h2 className="text-white text-lg font-bold leading-tight uppercase">LUXURY RESIDENCE</h2>
+                    </div>
+                    <div className="hidden lg:flex flex-1 justify-end gap-8 items-center">
+                        <nav className="flex items-center gap-8">
+                            <Link to="/" className="text-white/70 hover:text-accent-gold transition-colors text-sm font-medium">Trang chủ</Link>
+                            <Link to="/location" className="text-white/70 hover:text-accent-gold transition-colors text-sm font-medium">Vị trí</Link>
+                            <Link to="/floorplans" className="text-accent-gold text-sm font-bold border-b-2 border-accent-gold pb-0.5">Mặt bằng</Link>
+                            <Link to="/contact" className="text-white/70 hover:text-accent-gold transition-colors text-sm font-medium">Liên hệ</Link>
+                        </nav>
+                    </div>
+                </header>
+                <div className="relative w-full h-[400px] flex items-center justify-center bg-cover bg-center" style={{backgroundImage: 'linear-gradient(to bottom, rgba(16, 22, 34, 0.4) 0%, rgba(16, 22, 34, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPZIJvjnD9lgP1SnmYykkg6t4ziVNdNMOjYsQE2C7nfnItLSMDA8nskiCgoTUd9tJ9d5Xw1UD-aIbDV_LCWLU-Ad_S2K-gpHDn-WQBxNs3ISwKrLHOt-UrR60orq3G1YWchccCNl-Qfg-SMsMjGZCacFl0BzYR8JOYcPO6-wYy5y25YQlzTwlMU73QQIHMsK42fzdv-4P2qFOZe-Ka2WVuKCOhIDhYwp7qwJ0mLRIehjVin15R16cdRZmIqPyCl8JK8gd7HKoRsc8")'}}>
+                    <div className="text-center z-10 px-4">
+                        <h1 className="text-white text-4xl md:text-5xl font-black uppercase mb-4">Mặt bằng & Thiết kế</h1>
+                         <h2 className="text-white/90 text-base font-light max-w-2xl mx-auto">
+                            Khám phá không gian sống đẳng cấp với thiết kế thông minh, tối ưu hóa công năng.
+                        </h2>
+                    </div>
+                </div>
+                 <div className="layout-container flex grow flex-col w-full max-w-[1200px] mx-auto px-4 md:px-8 py-12">
+                     {/* Unit Layouts */}
+                    <section className="flex flex-col gap-10 mb-20" id="unit-layouts">
+                         <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-white/10 pb-6">
+                            <div>
+                                <span className="text-accent-gold text-sm font-bold tracking-widest uppercase">Chi tiết căn hộ</span>
+                                <h2 className="text-white text-3xl font-bold uppercase mt-2">Layout Căn Hộ Điển Hình</h2>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {/* Items mapped manually for brevity */}
+                             <div className="group bg-card-dark rounded-xl overflow-hidden border border-white/5 hover:border-accent-gold/50 transition-all duration-300 hover:shadow-xl flex flex-col">
+                                <div className="relative aspect-square p-6 bg-[#0f141e] flex items-center justify-center overflow-hidden">
+                                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 to-transparent"></div>
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC_GPaz2TUoJaCPAHeHgFAMAcfAfalgCKcu6m_NADTWvfcd6r-wU6WgHTmLEdBL9Z09AZE2VWV1iD4qBR8di4QIYpP1e2Dq-P6z4iCRuXPiy6co_-LkyoYdzeBgmLww5NgY_Wkf94Ol9uE76JmPlDbSiUHZtimXUHP8rcoqhuvRtG-hUq9KUwlsCpM3OjDafANiVT_wzaY9Ra5fmcZ4T96St6-ixWXYMkjCv_OxLRxMxZSjAXGvzvcmRQmXOUx5YqUntONXcMeZag" className="w-full h-full object-contain filter invert opacity-90 group-hover:scale-105 transition-transform duration-500" alt="1BR" />
+                                     <span className="absolute top-4 left-4 bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">1 PN Studio</span>
+                                </div>
+                                <div className="p-6 flex flex-col flex-1">
+                                    <h3 className="text-white text-xl font-bold group-hover:text-accent-gold transition-colors">The Suite A1</h3>
+                                     <div className="text-right"><p className="text-2xl font-bold text-white">48<span className="text-sm font-normal ml-1">m²</span></p></div>
+                                </div>
+                            </div>
+                            <div className="group bg-card-dark rounded-xl overflow-hidden border border-white/5 hover:border-accent-gold/50 transition-all duration-300 hover:shadow-xl flex flex-col">
+                                <div className="relative aspect-square p-6 bg-[#0f141e] flex items-center justify-center overflow-hidden">
+                                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 to-transparent"></div>
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWO1cq3TPe8iPEKxpsv1-VStI-Xd-UdeBJPoRpbkwMuevjUvqGpWnlx5KgJvgpvjEsxZS3zAspeE6xcjYKrNyJPcRSrjUfTezRNUnkwvBbldGy4mFwIIXNxuR9AKI5HgH4jA3fzz2UMX6Hs9zF35IPYorYkEVd3lK4GYNQ8rOzau9NIt-FoZMb6Po80AirIEi0NuZZ2bqObvt6WWE7MoJdJlS-L-cST8UPT0rLRTG8nwv2DcWngbZxpm-RFuIXcj-oS4v2tL_HeQk" className="w-full h-full object-contain filter invert opacity-90 group-hover:scale-105 transition-transform duration-500" alt="2BR" />
+                                     <span className="absolute top-4 left-4 bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">2 PN Deluxe</span>
+                                </div>
+                                <div className="p-6 flex flex-col flex-1">
+                                    <h3 className="text-white text-xl font-bold group-hover:text-accent-gold transition-colors">The Grand B2</h3>
+                                    <div className="text-right"><p className="text-2xl font-bold text-white">72<span className="text-sm font-normal ml-1">m²</span></p></div>
+                                </div>
+                            </div>
+                             <div className="group bg-card-dark rounded-xl overflow-hidden border border-white/5 hover:border-accent-gold/50 transition-all duration-300 hover:shadow-xl flex flex-col">
+                                <div className="relative aspect-square p-6 bg-[#0f141e] flex items-center justify-center overflow-hidden">
+                                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 to-transparent"></div>
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDutJCVxwJWnnod_KRVHC2DmN9qr8sEpWF_FzZjalOT2L6HmpB2RmxzguPJiiZgsuxLmq79u0UEyLjnCLNEVB8RwIxO7Q-LdKZYb_rPhF48CEu6-F-VZ79HAsF8gEVQhw31L9WITCB-7tm_gJy40LZAf0_JfqcnUFvFY-xN0iSJW8dIq0VdLE738Er4FUw7OHuytMSWqlbjeZS94srKflivEjDH1RPyidKcR18kftPO1fVMMlODQbKPH88abjBYisqHRgX6QNS-1DY" className="w-full h-full object-contain filter invert opacity-90 group-hover:scale-105 transition-transform duration-500" alt="3BR" />
+                                     <span className="absolute top-4 left-4 bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">3 PN Premium</span>
+                                </div>
+                                <div className="p-6 flex flex-col flex-1">
+                                    <h3 className="text-white text-xl font-bold group-hover:text-accent-gold transition-colors">The Royal C1</h3>
+                                    <div className="text-right"><p className="text-2xl font-bold text-white">105<span className="text-sm font-normal ml-1">m²</span></p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                 </div>
+            </div>
+        );
+
+        // Screen 5: Zenity Sky (Gallery)
+        const GalleryPage = () => (
+             <div className="bg-background-light dark:bg-background-dark font-display">
+                <div className="w-full bg-[#111722]/95 backdrop-blur-md sticky top-0 z-50 border-b border-[#232f48]">
+                    <div className="layout-container flex justify-center w-full">
+                         <div className="px-4 md:px-10 flex flex-1 justify-center">
+                            <header className="flex items-center justify-between whitespace-nowrap py-4 w-full max-w-[1280px]">
+                                <div className="flex items-center gap-3 text-white">
+                                    <span className="material-symbols-outlined text-3xl text-accent">apartment</span>
+                                    <h2 className="text-white text-xl font-bold uppercase">Zenity Sky</h2>
+                                </div>
+                                <div className="hidden lg:flex flex-1 justify-end gap-8 items-center">
+                                    <Link to="/" className="text-gray-300 hover:text-white transition-colors text-sm font-medium">Trang chủ</Link>
+                                    <Link to="/gallery" className="text-white border-b-2 border-accent text-sm font-medium pb-1">Thư viện</Link>
+                                    <Link to="/contact" className="text-gray-300 hover:text-white transition-colors text-sm font-medium">Liên hệ</Link>
+                                </div>
+                            </header>
+                         </div>
+                    </div>
+                </div>
+                 <div className="relative flex min-h-[500px] flex-col justify-center items-center bg-cover bg-center bg-fixed" style={{backgroundImage: 'linear-gradient(rgba(16, 22, 34, 0.4) 0%, rgba(16, 22, 34, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuATHi98HkY14RCXyLTe-HMUpi9hjXiSyfYmPl6-asYQn7wh3oCD9b9Axr__tUpkO4LsCa_jAgrc3A43Ttw6gnlYDEq3mCMN3HDK95oEVfbPlAsMjoTShmktXQ8aoP7GVpJU-vZZANPOmEs87oRX7K0Nc62PajrZNi06nHycUuXFW4i5ta8PMuf2oS61yWm4MKcA78BaHhLXnHQr6YikRg8CqDQkHX9T0BvfPoQSwEB4m6Im75-cAErOK7ySK2AHKU1mOwrhVxmAf4Q")'}}>
+                    <div className="flex flex-col gap-6 text-center max-w-[800px] px-4 animate-fade-in-up">
+                        <span className="text-accent text-sm md:text-base font-bold tracking-[0.2em] uppercase">Bộ sưu tập độc quyền</span>
+                        <h1 className="text-white text-5xl md:text-7xl font-light tracking-tight">Thư viện Hình ảnh</h1>
+                    </div>
+                </div>
+                 <div className="w-full flex justify-center py-12 md:py-20 bg-background-dark">
+                    <div className="max-w-[1280px] w-full px-4 md:px-10">
+                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
+                            {/* Featured */}
+                            <div className="group relative rounded-xl overflow-hidden md:col-span-2 md:row-span-2 cursor-pointer shadow-2xl">
+                                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0iJmY0w77cNsMG1ZYSlahfifnCwLxa6jMxU0LkjBhm_p0LwBHCdZ_2YIDScjvogMuy-VKYMExFwdeP-tKSwfQEFK3741T-2IhP-9AegSRxaJuRfuz0lIrleBvcRb7a1fnlSBNZgp4yxi6zxgIX14gi4hSPSekQ_MXiw3IuvI-j_GtwP2mwSL4kp-ilz_QsAH42VB0H7E_BoUBk1jsFupSgHiWkr0kY8oTgO7a_0bWRiX6HEOWB4tfjIG2yM8jdgsFalL7PkZHWq8")'}}></div>
+                                <div className="absolute inset-0 bg-black/40 group-hover:opacity-60 transition-opacity"></div>
+                                <div className="absolute bottom-0 left-0 p-8 w-full">
+                                    <span className="inline-block px-3 py-1 mb-3 text-xs font-bold tracking-wider text-black bg-accent rounded-sm uppercase">Nổi bật</span>
+                                    <h4 className="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Biểu tượng kiến trúc mới</h4>
+                                </div>
+                            </div>
+                            {/* Tall */}
+                             <div className="group relative rounded-xl overflow-hidden row-span-2 cursor-pointer shadow-lg">
+                                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIpDrR3oChpELadlKSrVGBAu1WgQQHue5SrN-yerzOY-sHCNqIKpcHztoCBxaIF226-NVuZMsFkw6JyHctTBNt8Ly7UH1h3Nv4GuBq-y9CbYSaloaSog3AfIXbB0cDD3YXRE7DGD4KkNKS72tTDkNBH_GCG3TTXXhaihUbvHiB72PJAzPYNqJ06aADVv9ZkZNvc50Q2vRA2EWzntlxMFtvC6AUWrrz0A65pT9vMM7qn_maFcTo8rzFadecsDAAVdLW1ktbCgrLoGc")'}}></div>
+                                 <div className="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+                                    <h4 className="text-white text-xl font-bold mb-1">Đại sảnh 5 sao</h4>
+                                </div>
+                            </div>
+                            {/* Standard */}
+                            <div className="group relative rounded-xl overflow-hidden cursor-pointer shadow-lg">
+                                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCfJVSyz2aNopYH3tgPlmQCH4G0wB7CiK-rxx2YMDSLDE-UBZbHHeOHrTgXAagNrnWBAlYKODu3ZXCNEIzhhcJZ4m6vReCyvhCmn2U8kRyrakkazwcXolRgXfeC1SioFNf1KHbLRHRXyGz1Rq9DeD7MtNgpCOdYsghLAJqY3LXwi1s2yuwTjMhIfX_LvjlM8hBU9NuM5emRo5SskmkUWjBQUTGCViXEy954BwJXD8aODRfaJC1N8AgTHoZ0Lb14FXd0WrdLqj5b3kA")'}}></div>
+                                 <div className="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+                                    <p className="text-white text-lg font-bold">Hồ bơi vô cực</p>
+                                </div>
+                            </div>
+                             <div className="group relative rounded-xl overflow-hidden cursor-pointer shadow-lg">
+                                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQ0ouyOo2rL9dgsbZvvdqoCQo_udONd6n6dB1-2RE8XNr7cipEGz6tF321Xa0hcxwuePOcL1SohJiJcOi2-PrExzOxf0BV7MZ_JY9DFLiJOTpqYbQ7QKPYLtV0reCzGhjqJTGeCfFJOBD0JLn8Vs-d4z5lFEfHtwv9Jok6YSxg7XBog7Z_s6o2x7UoRqhUuaGIWKwLAHFudguYTvNZEiESE3Z6Q-XXIUtaxOQgDkXPIOyF7Pc_Nxkott7_RJHrzIeGwGTx6uQSlWI")'}}></div>
+                                 <div className="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+                                    <p className="text-white text-lg font-bold">Phòng Gym</p>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+             </div>
+        );
+
+        // Screen 6: News
+        const NewsPage = () => (
+             <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
+                <header className="sticky top-0 z-50 bg-[#111722] border-b border-[#232f48]">
+                    <div className="layout-container flex h-full grow flex-col">
+                        <div className="px-4 md:px-10 flex flex-1 justify-center py-0">
+                            <div className="layout-content-container flex flex-col max-w-[1280px] flex-1">
+                                <div className="flex items-center justify-between whitespace-nowrap py-3">
+                                    <div className="flex items-center gap-4 text-white">
+                                        <div className="size-8 text-gold">
+                                            <span className="material-symbols-outlined text-3xl">newsmode</span>
+                                        </div>
+                                        <h2 className="text-white text-lg font-bold leading-tight hidden sm:block">ROYAL ESTATE</h2>
+                                    </div>
+                                    <div className="hidden lg:flex items-center gap-9">
+                                        <Link to="/" className="text-gray-300 hover:text-white transition-colors text-sm font-medium">Trang chủ</Link>
+                                        <Link to="/news" className="text-white text-sm font-medium border-b-2 border-gold pb-1">Tin tức</Link>
+                                        <Link to="/contact" className="text-gray-300 hover:text-white transition-colors text-sm font-medium">Liên hệ</Link>
+                                    </div>
+                                    <div className="lg:hidden text-white"><span className="material-symbols-outlined">menu</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                 <section className="relative w-full">
+                    <div className="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat items-center justify-center p-4 relative" style={{backgroundImage: 'linear-gradient(rgba(16, 22, 34, 0.7) 0%, rgba(16, 22, 34, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJhSMCsQz5y7y5Ts2Pthy9ZWPMT3Hsidr_2UZZsYXq7fUeKoVx-_8_GGzYn8CwrYyKZHqLeErdu_1dOZiF147iiIiZXqvPsrz4NIXHV3DWgTLRZLrV6qKlsvxOx-45OU0NFFYif1oJ9ksMU6-hCKIeUavKrZ3VC6hKyvXC0Jnq5HsiCuUCRsCKYLnM4wofuCku2zEUFX_51myEeKyvaSaYfRd8LYPsrk9bPrxfAhUdMTi8IY5cXypdsuqvxn2AUH9aKyx3g2YhCEU")'}}>
+                        <div className="flex flex-col gap-4 text-center max-w-[800px] z-10 animate-fade-in-up">
+                            <span className="text-gold font-bold tracking-widest text-xs uppercase mb-2">Thông tin thị trường độc quyền</span>
+                            <h1 className="text-white text-4xl font-black md:text-6xl">Tin Tức & Sự Kiện</h1>
+                        </div>
+                    </div>
+                </section>
+                <div className="layout-container flex flex-col items-center w-full pb-20">
+                    <div className="layout-content-container flex flex-col max-w-[1280px] w-full px-4 md:px-10">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                             {/* Card 1 */}
+                            <div className="flex flex-col rounded-xl overflow-hidden bg-[#192233] border border-[#232f48] group hover:-translate-y-1 transition-all duration-300 shadow-lg">
+                                <div className="relative h-60 overflow-hidden">
+                                     <div className="absolute top-3 left-3 z-10 bg-primary/90 text-white text-xs font-bold px-2 py-1 rounded">Dự án</div>
+                                    <div className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDTUrRzkC0NEdz_hwHtr4xTB1yvmW1qJfXrQ4o39V4n0l-XGHMhgZJNVs9dV3GxasRKzmdi8v_6zmVAhWSR3N-m2sTT_wPrE3QAbBnpYasASrc-Klmo5xA2jdlSKHHCZX59Psb2TdabiA1tE9VlQ9Ge9786a2IFYBhw_oMDRZH-wC0A9UpYG-2ixCRjpz2JsVjS09BaJcJyfuW7GqypUhD1GzizdGDbzwGC4sMa0iS3SHJIMv64MijYfVZZVbBfmUeRb2g0gDNBd08")'}}></div>
+                                </div>
+                                <div className="flex flex-col p-5 gap-3 flex-1">
+                                    <h4 className="text-white text-xl font-bold leading-tight group-hover:text-gold transition-colors">Cập nhật tiến độ dự án The Royal Residence</h4>
+                                    <p className="text-[#92a4c9] text-sm leading-normal line-clamp-2">Hình ảnh thực tế công trường và các hạng mục đã hoàn thành.</p>
+                                </div>
+                            </div>
+                             {/* Card 2 */}
+                             <div className="flex flex-col rounded-xl overflow-hidden bg-[#192233] border border-[#232f48] group hover:-translate-y-1 transition-all duration-300 shadow-lg">
+                                <div className="relative h-60 overflow-hidden">
+                                     <div className="absolute top-3 left-3 z-10 bg-purple-600/90 text-white text-xs font-bold px-2 py-1 rounded">Chính sách</div>
+                                    <div className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVfYZxT7TqBp50J_Hv6ppzB3_09_BWbATCSlLZSH2UniggOa1YQM8W4lA-dg5cDAMoBmzNhEFhLkGFGXipM3lOdLrjBp0ze-NxIEbZuehi9z0_Dj4-FfKm2cASoxkVMKnGkVS78oSUzgiS2jc5FslAUMTwc-za2uJHEolJrDVb8bcwpBdriPkw1xXi2eKWm7W2jKqFCqfmJtvpFWEjyGkRw0GKBRv1WRPVTYVlY3F6sBT2-DqLWCC2OPRMHLhZ1VSWEuS1LZc3xNk")'}}></div>
+                                </div>
+                                <div className="flex flex-col p-5 gap-3 flex-1">
+                                    <h4 className="text-white text-xl font-bold leading-tight group-hover:text-gold transition-colors">Chính sách bán hàng Quý 4: Ưu đãi "khủng"</h4>
+                                    <p className="text-[#92a4c9] text-sm leading-normal line-clamp-2">Chiết khấu lên đến 8%, tặng gói nội thất trị giá 500 triệu đồng.</p>
+                                </div>
+                            </div>
+                             {/* Card 3 */}
+                             <div className="flex flex-col rounded-xl overflow-hidden bg-[#192233] border border-[#232f48] group hover:-translate-y-1 transition-all duration-300 shadow-lg">
+                                <div className="relative h-60 overflow-hidden">
+                                     <div className="absolute top-3 left-3 z-10 bg-teal-600/90 text-white text-xs font-bold px-2 py-1 rounded">Phong thủy</div>
+                                    <div className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBYODzjPWFfPd1W7_4GaPt84k0plcMZuDCyXGU33yYcjQz0oSqlshQwy5ipOp3FRL_VPh7LFYoaI1bmIgaFB93DM81qdZY1f3rBBiwwHeFMwappA0D1ow43P7ei6j4mOlQi_VE-eagLJ6KGZIdX8mBLP78FB9q5CpiCt6WCWtAS028hJuC-K5Y1-l297ihE87OwnHUWkovntoE0imh7hBduu8Hg1DxFKYXUjOeEjXR5c_e6TakhXI__nbCaVUDGH0a9I3VYvn0Unxs")'}}></div>
+                                </div>
+                                <div className="flex flex-col p-5 gap-3 flex-1">
+                                    <h4 className="text-white text-xl font-bold leading-tight group-hover:text-gold transition-colors">Bí quyết chọn hướng căn hộ chung cư hợp tuổi</h4>
+                                    <p className="text-[#92a4c9] text-sm leading-normal line-clamp-2">Những lưu ý quan trọng về phong thủy khi lựa chọn căn hộ.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        );
+
+        // Screen 7: Contact
+        const ContactPage = () => (
+             <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
+                <header className="sticky top-0 z-50 w-full border-b border-[#232f48]/50 bg-[#111722]/90 backdrop-blur-md">
+                    <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center gap-4 text-white">
+                            <div className="flex size-10 items-center justify-center rounded-lg bg-primary/20 text-primary">
+                                <span className="material-symbols-outlined text-3xl">apartment</span>
+                            </div>
+                            <h2 className="text-xl font-bold leading-tight text-white">LUXURY REALTY</h2>
+                        </div>
+                        <nav className="hidden md:flex items-center gap-8">
+                            <Link to="/" className="text-sm font-medium text-slate-300 hover:text-[#C5A059] transition-colors">Trang chủ</Link>
+                            <Link to="/diamond" className="text-sm font-medium text-slate-300 hover:text-[#C5A059] transition-colors">Dự án</Link>
+                            <Link to="/news" className="text-sm font-medium text-slate-300 hover:text-[#C5A059] transition-colors">Tin tức</Link>
+                            <Link to="/contact" className="text-sm font-bold text-[#C5A059]">Liên hệ</Link>
+                        </nav>
+                        <div className="md:hidden text-white"><span className="material-symbols-outlined">menu</span></div>
+                    </div>
+                </header>
+                 <div className="relative w-full overflow-hidden">
+                    <div className="absolute inset-0 z-0">
+                        <img className="h-full w-full object-cover opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIaejr-w8VU-laJeLPG1IFCcRe5SlwydUkbyszg4Pygcegt5Tovgdnjb16o-ovZY8_3QkRafOAV0VXDPbRV07Mf1eyteSKgh2lrAMQ8K7SJY1gT-E9dT14GRd_YzqsFZMNynRPJZQfVn-kkA3WTVHqr9ObAcsUhFcky4KIvM-QF_BxrYuCUT8Mmb07f4LiAzy1gF8qdyXcxAlOpLoR-OD6SXUXkuyQZHUj1qpmG9pOzgxz2dDPGvDiS3XvSP6Srpi87Aj5Xlye21M" alt="bg"/>
+                        <div className="absolute inset-0 bg-gradient-to-b from-[#101622]/80 via-[#101622]/60 to-[#101622]"></div>
+                    </div>
+                     <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+                        <div className="max-w-3xl">
+                            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#C5A059]">Thông tin liên hệ</p>
+                            <h1 className="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                                Kết nối với không gian <br/>sống đẳng cấp
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+                 <main className="relative z-20 mx-auto -mt-10 mb-20 max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                         {/* Info */}
+                        <div className="lg:col-span-5 flex flex-col gap-6">
+                            <div className="rounded-2xl border border-[#232f48] bg-[#192233]/80 p-8 backdrop-blur-sm shadow-2xl">
+                                <h3 className="mb-6 text-2xl font-bold text-white">Thông tin trụ sở</h3>
+                                <div className="flex flex-col gap-6">
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#232f48] text-[#C5A059]"><span className="material-symbols-outlined">location_on</span></div>
+                                        <div><p className="text-sm font-medium text-slate-400">Địa chỉ</p><p className="mt-1 text-base font-medium text-white">720A Điện Biên Phủ, HCM</p></div>
+                                    </div>
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#232f48] text-[#C5A059]"><span className="material-symbols-outlined">call</span></div>
+                                        <div><p className="text-sm font-medium text-slate-400">Hotline</p><p className="mt-1 text-xl font-bold text-[#C5A059]">0909 123 456</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {/* Form */}
+                         <div className="lg:col-span-7">
+                            <div className="h-full rounded-2xl border border-[#232f48] bg-[#192233] p-8 shadow-2xl lg:p-10">
+                                <div className="mb-8 border-l-4 border-[#C5A059] pl-4">
+                                    <h3 className="text-2xl font-bold text-white">Gửi yêu cầu tư vấn</h3>
+                                </div>
+                                <form className="flex flex-col gap-6">
+                                     <div className="grid gap-6 md:grid-cols-2">
+                                        <input className="w-full rounded-lg border border-[#324467] bg-[#111722] py-3.5 px-4 text-white" placeholder="Họ và tên *" type="text"/>
+                                        <input className="w-full rounded-lg border border-[#324467] bg-[#111722] py-3.5 px-4 text-white" placeholder="Số điện thoại *" type="tel"/>
+                                    </div>
+                                    <input className="w-full rounded-lg border border-[#324467] bg-[#111722] py-3.5 px-4 text-white" placeholder="Email" type="email"/>
+                                    <textarea className="w-full rounded-lg border border-[#324467] bg-[#111722] p-4 text-white resize-none" placeholder="Lời nhắn..." rows="4"></textarea>
+                                    <button className="flex w-full sm:w-auto min-w-[200px] items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-primary/90">
+                                        <span>Gửi thông tin ngay</span>
+                                        <span className="material-symbols-outlined text-[20px]">send</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+             </div>
+        );
+
+        // --- Main App Component with Routing ---
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <FloatingCTA />
+                    <NavigationMenu />
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/diamond" element={<DiamondRiversidePage />} />
+                        <Route path="/location" element={<LocationPage />} />
+                        <Route path="/floorplans" element={<FloorPlansPage />} />
+                        <Route path="/gallery" element={<GalleryPage />} />
+                        <Route path="/news" element={<NewsPage />} />
+                        <Route path="/contact" element={<ContactPage />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById("root"));
+        root.render(<App />);
+    </script>
+</body>
+</html>
